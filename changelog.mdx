@@ -1,0 +1,111 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and bug fixes for PiXe. Stay informed about new features and version releases to make the most of the platform.
+---
+
+## Recent Releases
+
+PiXe releases follow semantic versioning. You receive automatic notifications for major updates through the dashboard at `https://dashboard.example.com`. Check the tags below to identify impact on your integration.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time image processing endpoints for faster previews
+- Introduced webhook support for processing completion events
+
+## Improvements
+
+- Enhanced dashboard performance with lazy loading
+- Optimized API response times by `>30%`
+
+## Bug Fixes
+
+- Fixed intermittent failures in batch upload endpoints
+- Resolved authentication token refresh issues
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- New analytics dashboard to track usage metrics
+- Support for custom metadata in image uploads
+
+## Bug Fixes
+
+- Corrected error handling for invalid image formats
+- Fixed CORS issues with cross-origin requests
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Updated API base URL from `/v0` to `/v1`
+- Deprecated legacy auth header `X-API-Auth`
+
+## New Features
+
+- Core image processing API with resize, filter, and optimize
+- User authentication via API keys
+- Dashboard for managing projects and jobs
+
+</Update>
+
+## Upgrade to Latest Version
+
+Follow these steps to upgrade your PiXe integration safely.
+
+<Steps>
+  <Step title="Review Changes" icon="book-open">
+
+  Check the release notes above for breaking changes. Update your code if you use deprecated endpoints.
+
+  </Step>
+  <Step title="Update SDK" icon="download">
+    
+````bash
+npm install @pixe/sdk@latest
+````
+
+    Or for Python:
+
+````python
+pip install pixe-sdk --upgrade
+````
+
+  </Step>
+  <Step title="Test Integration" icon="play-circle">
+
+    Run your test suite against `https://api.example.com/v1/test`.
+
+  </Step>
+  <Step title="Deploy" icon="rocket">
+
+    Monitor logs for the first `24h` after deployment.
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Subscribe to RSS feed at `/changelog.xml` or join the Discord for instant notifications.
+</Callout>
+
+## Roadmap
+
+Stay ahead with upcoming features. Vote on priorities in the dashboard.
+
+<Columns cols={3}>
+  <Card title="AI Enhancements" icon="zap" href="https://dashboard.example.com/roadmap/ai">
+    Auto-tagging and smart crops powered by ML.
+  </Card>
+  <Card title="Enterprise Features" icon="shield" href="https://dashboard.example.com/roadmap/enterprise">
+    SSO, audit logs, and dedicated support.
+  </Card>
+  <Card title="Mobile SDKs" icon="smartphone" href="https://dashboard.example.com/roadmap/mobile">
+    iOS and Android libraries for on-device processing.
+  </Card>
+</Columns>

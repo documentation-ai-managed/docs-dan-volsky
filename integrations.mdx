@@ -1,0 +1,178 @@
+---
+title: Integrations and Extensions
+description: Connect PiXe with your favorite tools and services to enhance your workflow. Learn about third-party integrations, API access, and export options for seamless collaboration.
+---
+
+## Overview
+
+PiXe integrates seamlessly with popular cloud storage, design tools, and automation platforms. You connect these services directly from your PiXe dashboard to automate workflows, sync files, and extend functionality. Start by navigating to the `Integrations` tab in your account settings at `https://dashboard.example.com/settings/integrations`.
+
+<Columns cols={3}>
+  <Card title="Cloud Storage" icon="cloud" href="#cloud-storage">
+    Sync designs to Google Drive, Dropbox, or OneDrive.
+  </Card>
+  <Card title="Design Apps" icon="figma" href="#design-apps">
+    Import from Figma or Adobe XD for faster prototyping.
+  </Card>
+  <Card title="Automation" icon="zap" href="#webhooks">
+    Set up webhooks for real-time notifications.
+  </Card>
+</Columns>
+
+## Cloud Storage Connections
+
+Connect PiXe to your cloud storage provider to automatically back up projects and assets. Supported services include Google Drive, Dropbox, and OneDrive.
+
+<Steps>
+  <Step title="Authorize Provider" icon="key">
+    In PiXe dashboard, select your provider and click `Connect`. Grant read/write permissions.
+  </Step>
+  <Step title="Select Folders" icon="folder">
+    Choose source and destination folders. PiXe syncs new designs every 5 minutes.
+  </Step>
+  <Step title="Test Sync" icon="play">
+    Upload a test file in PiXe and verify it appears in your cloud storage.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable two-factor authentication on your storage account for added security.
+</Callout>
+
+## Third-Party Design App Integrations
+
+PiXe supports direct imports from Figma and Adobe XD. Use these to pull layers, prototypes, and assets into your PiXe projects.
+
+<Tabs>
+  <Tab title="Figma" icon="figma">
+    Copy your Figma file URL and paste it into PiXe's import dialog.
+
+    ```javascript
+    // Example Figma API import (requires Figma access token)
+    const figmaToken = 'YOUR_FIGMA_TOKEN';
+    fetch('https://api.figma.com/v1/files/FILE_KEY', {
+      headers: { 'X-Figma-Token': figmaToken }
+    })
+    .then(response => response.json())
+    .then(data => console.log('Imported:', data));
+    ```
+  </Tab>
+  <Tab title="Adobe XD" icon="external-link">
+    Export XD files as `.xd` or SVG, then upload via PiXe dashboard.
+
+    <Image
+      src="https://dashboard.example.com/adobe-import.png"
+      alt="Adobe XD import flow in PiXe dashboard"
+      width="600"
+      height="400"
+    />
+  </Tab>
+</Tabs>
+
+## Webhook Setup for Automation
+
+Webhooks enable real-time updates from PiXe to tools like Zapier, Slack, or your custom server. Configure them to trigger on events like project completion or export.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Go to `Settings > Webhooks > New Webhook`. Enter your endpoint URL, e.g., `https://your-webhook-url.com/pixe`.
+  </Step>
+  <Step title="Select Events" icon="bell">
+    Choose events: `project.created`, `design.exported`, `user.invited`.
+  </Step>
+  <Step title="Verify" icon="check-circle">
+    Test by creating a project. Check your endpoint logs for the payload.
+  </Step>
+</Steps>
+
+```javascript
+// Sample webhook payload
+{
+  "event": "design.exported",
+  "projectId": "proj_123abc",
+  "userId": "user_456def",
+  "timestamp": "2024-10-15T10:30:00Z",
+  "data": { "format": "PNG", "url": "https://cdn.example.com/export.png" }
+}
+```
+
+## Export Formats and Compatibility
+
+PiXe supports multiple export formats for broad compatibility.
+
+| Format | Use Case                  | Resolution Options      |
+|--------|---------------------------|-------------------------|
+| PNG    | Web and presentations     | Up to 4K, transparent   |
+| SVG    | Vector editing (Illustrator) | Scalable, editable     |
+| PDF    | Print-ready documents     | CMYK, bleed marks       |
+| JSON   | Custom tooling            | Layers as objects       |
+
+<Callout kind="info">
+  Exports include metadata like creation date and revision history.
+</Callout>
+
+## API Basics for Custom Extensions
+
+Build custom integrations using PiXe's REST API at `https://api.example.com/v1`. Authenticate with your API key.
+
+<ParamField header="X-API-Key" param-type="string" required="true">
+  Your secret API key from dashboard settings.
+</ParamField>
+
+<ParamField path="projects" param-type="string" required="false">
+  Filter by project ID.
+</ParamField>
+
+<CodeGroup tabs="JavaScript,cURL">
+  ```javascript
+  const apiKey = 'YOUR_API_KEY';
+  fetch('https://api.example.com/v1/projects', {
+    headers: { 'X-API-Key': apiKey }
+  })
+  .then(res => res.json())
+  .then(projects => console.log(projects));
+  ```
+  ```bash
+  curl -H "X-API-Key: YOUR_API_KEY" \
+       https://api.example.com/v1/projects
+  ```
+</CodeGroup>
+
+<Request tabs="JavaScript,cURL">
+  ```javascript
+  fetch('https://api.example.com/v1/projects', {
+    method: 'POST',
+    headers: {
+      'X-API-Key': 'YOUR_API_KEY',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      name: 'New Project',
+      description: 'Custom integration project'
+    })
+  });
+  ```
+  ```bash
+  curl -X POST https://api.example.com/v1/projects \
+       -H "X-API-Key: YOUR_API_KEY" \
+       -H "Content-Type: application/json" \
+       -d '{"name": "New Project", "description": "Custom integration project"}'
+  ```
+</Request>
+
+<Response tabs="200">
+  ```json
+  {
+    "success": true,
+    "project": {
+      "id": "proj_789ghi",
+      "name": "New Project",
+      "createdAt": "2024-10-15T10:30:00Z"
+    }
+  }
+  ```
+</Response>
+
+## Next Steps
+
+Explore more in the [Quickstart](/quickstart) or set up authentication in [Authentication](/authentication). For advanced API usage, check the full docs at `https://docs.example.com/api`.

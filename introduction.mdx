@@ -1,0 +1,130 @@
+---
+title: Introduction to PiXe
+description: Discover PiXe, an innovative SaaS platform for pixel-based image editing and design, created by Dan Volsky. Learn about its key features, benefits, and how it stands out in creative workflows.
+---
+
+## Overview
+
+PiXe empowers you to edit and design images at the pixel level with precision and speed. Created by Dan Volsky, this SaaS platform revolutionizes creative workflows by combining intuitive tools, real-time collaboration, and AI-assisted features. Whether you craft game assets, digital art, or marketing visuals, PiXe delivers professional results without complex software installations.
+
+You access PiXe via a web dashboard at `https://app.pixe.com`, where you manage projects, collaborate with teams, and export high-quality outputs. Its mission focuses on democratizing pixel art and editing, making advanced techniques available to creators of all skill levels.
+
+<Callout kind="info">
+  PiXe's brand color is `#3B82F6`. Use this hex value (`#3B82F6`) in your designs, themes, and integrations for consistent branding.
+</Callout>
+
+## Key Features
+
+PiXe stands out with tools tailored for pixel-perfect workflows. Explore these core capabilities:
+
+<Columns cols={3}>
+  <Card title="Pixel-Perfect Editing" icon="edit-3" href="#quick-start">
+    Manipulate individual pixels with zoom levels up to 1600%. Layer support and onion skinning streamline animation creation.
+  </Card>
+  <Card title="Real-Time Collaboration" icon="users" href="/quickstart">
+    Invite team members to co-edit canvases live. Changes sync instantly, with version history to revert anytime.
+  </Card>
+  <Card title="AI Enhancements" icon="zap" href="/configuration">
+    Auto-generate palettes, upscale images, and suggest color corrections powered by machine learning.
+  </Card>
+</Columns>
+
+## Who Should Use PiXe
+
+PiXe suits various users in creative fields:
+
+<Tabs>
+  <Tab title="Game Developers" icon="controller">
+    Build sprites, tilesets, and UI elements efficiently. Export in formats like PNG, GIF, and sprite sheets optimized for engines such as Unity or Godot.
+  </Tab>
+  <Tab title="Digital Artists" icon="paint-brush">
+    Create intricate pixel art with advanced brushes and effects. Perfect for NFTs, indie art, or social media graphics.
+  </Tab>
+  <Tab title="Marketers & Designers" icon="trending-up">
+    Design banners, icons, and animations quickly. Integrate with tools via API for automated workflows.
+  </Tab>
+</Tabs>
+
+## Quick Start
+
+Get started in minutes:
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit `https://app.pixe.com` and create a free account. No credit card required for the starter plan.
+  </Step>
+  <Step title="Create Canvas" icon="plus">
+    Click "New Project" and set dimensions (e.g., 256x256 pixels). Choose your color palette.
+  </Step>
+  <Step title="Edit & Export" icon="download">
+    Use pencil, fill, or AI tools. Export as PNG or share a live link.
+  </Step>
+</Steps>
+
+Here's a simple JavaScript example using the PiXe Canvas API to load and manipulate pixels:
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const canvas = document.getElementById('pixe-canvas');
+  const ctx = canvas.getContext('2d');
+  
+  // Load image
+  const img = new Image();
+  img.onload = () => {
+    ctx.drawImage(img, 0, 0);
+    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    
+    // Invert pixels (simple effect)
+    for (let i = 0; i < imageData.data.length; i += 4) {
+      imageData.data[i] = 255 - imageData.data[i];     // Red
+      imageData.data[i + 1] = 255 - imageData.data[i + 1]; // Green
+      imageData.data[i + 2] = 255 - imageData.data[i + 2]; // Blue
+    }
+    
+    ctx.putImageData(imageData, 0, 0);
+  };
+  img.src = 'https://app.pixe.com/assets/sample.png';
+  ```
+  ```python
+  import requests
+  from PIL import Image
+  
+  # Fetch image from PiXe API
+  response = requests.get('https://api.pixe.com/v1/images/sample.png', 
+                         headers={'Authorization': 'Bearer YOUR_API_KEY'})
+  
+  img = Image.open(BytesIO(response.content))
+  pixels = img.load()
+  
+  # Invert pixels
+  for i in range(img.size[0]):
+      for j in range(img.size[1]):
+          r, g, b = pixels[i, j][:3]
+          pixels[i, j] = (255 - r, 255 - g, 255 - b)
+  
+  img.save('inverted.png')
+  ```
+</CodeGroup>
+
+## Next Steps
+
+Dive deeper with these guides:
+
+<Columns cols={2}>
+  <Card title="Quickstart Guide" icon="book-open" href="/quickstart">
+    Set up your first project and explore tools.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your API access and team invites.
+  </Card>
+  <Card title="Configuration" icon="settings" href="/configuration">
+    Customize palettes and export settings.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/changelog">
+    Stay updated with the latest releases.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Join the PiXe community on Discord for tips from Dan Volsky and other creators. Start editing today!
+</Callout>

@@ -1,0 +1,111 @@
+---
+title: Core Features of PiXe
+description: Explore the essential tools and capabilities of PiXe that empower your creative process. From drawing tools to layer management, understand how to leverage each feature effectively.
+---
+
+## Overview
+
+PiXe provides powerful pixel art tools designed for artists and designers. You access essential features like precise drawing instruments, robust layer management, and intuitive color handling directly from the canvas interface. These tools streamline your workflow, enabling quick iterations and professional results.
+
+<Columns cols={3}>
+  <Card title="Drawing Tools" icon="pencil" href="#drawing-tools">
+    Create pixel-perfect artwork with brushes and erasers.
+  </Card>
+  <Card title="Layer Management" icon="layers" href="#layers">
+    Organize complex compositions across multiple layers.
+  </Card>
+  <Card title="Color Palettes" icon="droplet" href="#palettes">
+    Manage and switch colors effortlessly.
+  </Card>
+</Columns>
+
+## Pixel Drawing and Editing Tools
+
+Use PiXe's drawing tools to place and edit individual pixels or strokes. Select the pencil tool for precise placement, or the eraser for clean removal. These tools support grid snapping for alignment.
+
+<Steps>
+  <Step title="Select Tool" icon="mouse-pointer">
+    Click the toolbar to choose pencil or eraser.
+  </Step>
+  <Step title="Adjust Size" icon="sliders">
+    Set brush size from `1px` to `10px` in the options panel.
+  </Step>
+  <Step title="Draw Pixels" icon="pencil">
+    Click or drag on the canvas to draw. Hold `Shift` for straight lines.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable grid view (`View > Show Grid`) for `<1px` precision alignment.
+</Callout>
+
+## Layer System and Organization
+
+PiXe's layer system lets you stack elements non-destructively. Create, reorder, hide, or lock layers to build intricate designs.
+
+<Tabs>
+  <Tab title="Create Layer" icon="plus">
+    Press `Ctrl+L` or click the `+` button. Name it for easy reference.
+  </Tab>
+  <Tab title="Reorder" icon="move">
+    Drag layers in the panel. Use `Ctrl+[` or `Ctrl+]` for quick up/down.
+  </Tab>
+  <Tab title="Blend Modes" icon="layers">
+    Select a layer and choose `Multiply` or `Screen` from the dropdown.
+  </Tab>
+</Tabs>
+
+## Color Palette Management
+
+Build and save custom palettes to maintain consistency. Import palettes from files or generate them procedurally.
+
+<Expandable title="Advanced Palette Config" default-open="false">
+
+Configure palettes via JSON for automation:
+
+````json
+{
+  "name": "Retro 16",
+  "colors": ["#FF0000", "#00FF00", "#0000FF", "#3B82F6"]
+}
+````
+
+Load it with `File > Import Palette`.
+
+</Expandable>
+
+## Brush and Selection Tools
+
+Choose from various brushes like round, square, or spray for diverse effects. Selection tools let you copy, fill, or transform regions.
+
+<Tabs>
+  <Tab title="Brush Types" icon="brush">
+    - Round: Smooth edges
+    - Pixel: Hard edges
+    - Spray: Randomized scatter
+  </Tab>
+  <Tab title="Selections" icon="crop">
+    Use marquee (`M`) or lasso (`L`) to select areas, then `Ctrl+C/V`.
+  </Tab>
+</Tabs>
+
+## Undo/Redo and History Tracking
+
+PiXe tracks up to `100` actions with full history visualization. Access via `Ctrl+Z/Y` or the history panel.
+
+<Callout kind="info">
+  History saves per session. Export projects (`File > Save As`) to persist changes.
+</Callout>
+
+View branching history:
+
+```mermaid
+graph TD
+    A[Start] --> B[Draw Layer 1]
+    B --> C[Flood Fill]
+    C --> D[Undo Fill]
+    B --> E[Add Layer 2]
+    E --> F[Export]
+```
+
+Master these features to accelerate your pixel art workflow. Explore [quickstart](/quickstart) for hands-on practice.
